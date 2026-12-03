@@ -1,6 +1,9 @@
 (function () {
   try {
-    var t = localStorage.getItem('theme');
+    if (window.opener) {
+      sessionStorage.removeItem('theme');
+    }
+    var t = sessionStorage.getItem('theme');
     if (t === 'light') {
       document.documentElement.classList.remove('dark');
       document.documentElement.classList.add('light');
