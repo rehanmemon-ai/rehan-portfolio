@@ -14,14 +14,14 @@ function setTheme(isDark) {
   if (themeToggle) themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
 }
 let savedTheme = null;
-try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
+try { savedTheme = sessionStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
 const isDark = savedTheme ? savedTheme === 'dark' : true;
 setTheme(isDark);
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
     const nextDark = !root.classList.contains('dark');
     setTheme(nextDark);
-    try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch { /* Keep the in-page state. */ }
+    try { sessionStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch { /* Keep the in-page state. */ }
   });
 }
 

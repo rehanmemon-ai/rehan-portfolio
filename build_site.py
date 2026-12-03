@@ -1068,7 +1068,7 @@ PAGES["index.html"] = (
     + '<h1>Rehan Memon<span class="accent">.</span></h1>'
     '<p class="hero-lead">I build <strong>intelligent software systems</strong> across machine learning, computer vision, retrieval-augmented generation (RAG), LLM-powered applications, real-time backend services, and workflow automation.</p>'
     '<p class="hero-sublead">Reproducible engineering—combining typed APIs, accessible interfaces, automated test suites, and transparent evidence reporting.</p>'
-    f'<p class="meta">B.Sc. Artificial Intelligence · {link(COLLEGE_URL, COLLEGE_NAME_SHORT, external=True)} · University of Mumbai · 2024–2027 · Semester IV SGPA: <strong>9.27/10</strong> | Cumulative CGPA: <strong>8.14/10</strong> (Semesters I–IV)</p>'
+    f'<p class="meta">B.Sc. Artificial Intelligence · {link(COLLEGE_URL, COLLEGE_NAME_SHORT, external=True)} · University of Mumbai · 2024–2027 · Semester IV SGPA: <strong>9.37/10</strong> | Cumulative CGPA: <strong>8.14/10</strong> (Semesters I–IV)</p>'
     '<div class="actions">'
     + link("projects.html", "Explore All Work", "button")
     + link(RESUME_URL, "View Resume (Google Doc) ↗", "button button-accent-outline", external=True)
@@ -1138,9 +1138,9 @@ PAGES["index.html"] = (
         '<article class="card clickable-card">'
         + eyebrow("University of Mumbai")
         + f'<h3><a class="card-main-link" href="{COLLEGE_URL}" target="_blank" rel="noopener noreferrer">{escape(COLLEGE_NAME_FULL)}</a></h3>'
-        '<p><strong>Semester IV SGPA: 9.27/10</strong> (Grade O Distinction), cumulative CGPA: <strong>8.14/10</strong> across 88 completed credits in B.Sc. Artificial Intelligence. Examination records confirm top scores in AI in IoT (98%) and Generative AI (94%).</p>'
+        '<p><strong>Semester IV SGPA: 9.37/10</strong> (Grade O Distinction), cumulative CGPA: <strong>8.14/10</strong> across 88 completed credits in B.Sc. Artificial Intelligence. Examination records confirm top scores in AI in IoT (98%) and Generative AI (94%).</p>'
         + '<div class="card-actions">'
-        + link("about.html", "Detailed academic background →", "button button-small button-quiet")
+        + link("about.html", "Detailed academic background →", "button button-small button-accent-outline")
         + '</div>'
         + '</article>'
         '<article class="card clickable-card">'
@@ -1169,7 +1169,7 @@ PAGES["about.html"] = (
         "Academic Foundation",
         '<div class="prose">'
         f'<p>Currently pursuing a <strong>{escape(DEGREE_NAME)}</strong> (2024–2027) at {link(COLLEGE_URL, COLLEGE_NAME_FULL, external=True)}, within the {link(AI_DEPT_URL, "Department of Artificial Intelligence", external=True)}, affiliated with the University of Mumbai.</p>'
-        '<p>Academic standing: <strong>9.27/10 SGPA</strong> (Semester IV) with an <strong>8.14/10 cumulative CGPA</strong> across completed coursework.</p>'
+        '<p>Academic standing: <strong>9.37/10 SGPA</strong> (Semester IV) with an <strong>8.14/10 cumulative CGPA</strong> across completed coursework.</p>'
         + '<p>' + link("activities.html#academic-distinctions", "View detailed coursework scores and semester marks →") + '</p>'
         '</div>',
     )
@@ -1315,7 +1315,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 24 Jun 2025 · Term: 25 Jun–25 Sep 2025</p>'
         '<p class="prose-small">Virtual program appointment offer for data science and machine learning tasks. Preserved as an appointment record; commercial completion certificate not claimed.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/zaalima-development-offer.pdf", "View Appointment Offer ↗", "button button-small button-quiet", external=True)
+        + link("assets/documents/appointment-only-offers/zaalima-development-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1325,7 +1325,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 18 Nov 2024</p>'
         '<p class="prose-small">Virtual educational internship offer letter covering foundational AI tasks (4 weeks, Nov–Dec 2024). Preserved as an exploratory appointment record.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/codsoft-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-quiet", external=True)
+        + link("assets/documents/appointment-only-offers/codsoft-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1335,7 +1335,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 15 Nov 2024</p>'
         '<p class="prose-small">Selection and offer confirmation for a 1-month virtual AI learning track (Dec 2024). Maintained as an exploratory learning appointment record.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/codealpha-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-quiet", external=True)
+        + link("assets/documents/appointment-only-offers/codealpha-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1345,7 +1345,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 07 Aug 2025</p>'
         '<p class="prose-small">Offer letter for a 1-month remote Machine Learning virtual program. Documented as an appointment offer only; completion certificate not claimed.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/technohacks-ml-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-quiet", external=True)
+        + link("assets/documents/appointment-only-offers/technohacks-ml-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1355,7 +1355,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 14 Aug 2026</p>'
         '<p class="prose-small">Educational virtual internship appointment offer (1-month term: Aug–Sep 2026). Documented strictly as an appointment offer only.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/prodigy-infotech-generative-ai-offer.pdf", "View Appointment Offer ↗", "button button-small button-quiet", external=True)
+        + link("assets/documents/appointment-only-offers/prodigy-infotech-generative-ai-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '</div>',
@@ -2042,8 +2042,8 @@ PAGES["client-work.html"] = (
         '</ul>'
         '</div>'
         '<div class="card-actions">'
-        + link("projects.html#pillar-client", "View in Projects Catalog →", "button button-small button-quiet")
-        + link("about.html", "Technical Skills Matrix →", "button button-small button-quiet")
+        + link("projects.html#pillar-client", "View in Projects Catalog →", "button button-small button-accent-outline")
+        + link("about.html", "Technical Skills Matrix →", "button button-small button-accent-outline")
         + '</div>'
         '</article>',
     )
@@ -2484,7 +2484,7 @@ PAGES["activities.html"] = (
         '<div class="evidence-node-col">'
         '<h4>Aggregated Degree &amp; Subject Performance</h4>'
         '<ul>'
-        '<li><strong>Semester IV SGPA:</strong> 9.27 / 10.0 (Grade O Distinction)</li>'
+        '<li><strong>Semester IV SGPA:</strong> 9.37 / 10.0 (Grade O Distinction)</li>'
         '<li><strong>Cumulative CGPA:</strong> 8.14 / 10.0 (Across Semesters I–IV)</li>'
         '<li><strong>Semester III SGPA:</strong> 8.18 / 10.0 (Grade A+ Standing)</li>'
         '<li><strong>Total Earned Credits:</strong> 88.00 / 88.00 Completed</li>'
@@ -2551,11 +2551,11 @@ PAGES["contact.html"] = (
         "Curriculum Vitae",
         '<article class="card resume-hero-card">'
         '<div class="card-top">'
-        + eyebrow("Verified Candidate Credentials")
+        + eyebrow("Curriculum Vitae")
         + badge("Available Online & PDF")
         + '</div>'
-        '<h3>Professional Resume</h3>'
-        f'<p class="prose">Review my current Google Docs resume or export a PDF copy directly. Architectural case studies across this portfolio contain full implementation notes alongside verified academic standing (9.27/10 Semester IV SGPA at {link(COLLEGE_URL, COLLEGE_NAME_SHORT, external=True)}).</p>'
+        '<h3>Resume</h3>'
+        f'<p class="prose">Open my Google Docs resume or export a PDF copy directly. Architectural case studies across this portfolio contain full implementation notes alongside verified academic standing (9.37/10 Semester IV SGPA at {link(COLLEGE_URL, COLLEGE_NAME_SHORT, external=True)}).</p>'
         '<div class="card-actions">'
         + link(RESUME_URL, "View Live Resume (Google Doc) ↗", "button", external=True)
         + link(RESUME_PDF_URL, "Download PDF Export ↗", "button button-accent-outline", external=True)

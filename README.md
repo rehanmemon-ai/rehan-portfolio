@@ -1,6 +1,6 @@
 # Rehan Memon — Professional Engineering Portfolio
 
-[![Verification Gate](https://img.shields.io/badge/Verification%20Gate-17%2F17%20Routes%20Passing-emerald?style=flat-square)](check_site.py)
+[![Quality Gate](https://github.com/rehanmemon-ai/rehan-portfolio/actions/workflows/quality.yml/badge.svg)](https://github.com/rehanmemon-ai/rehan-portfolio/actions/workflows/quality.yml)
 [![Architecture](https://img.shields.io/badge/Architecture-Zero--Dependency%20Static%20HTML5-blue?style=flat-square)](docs/ARCHITECTURE.md)
 [![Privacy Audit](https://img.shields.io/badge/Privacy%20Firewall-PII--Sanitized-purple?style=flat-square)](docs/PRIVACY_RULES.md)
 
