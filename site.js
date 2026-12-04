@@ -79,7 +79,7 @@ if (filterList) {
     button.addEventListener('click', () => {
       if (!projectPillar) return;
       projectPillar.value = button.dataset.filterPillarButton || '';
-      updateFilters();
+      updateFilters('push');
     });
   });
 
@@ -90,11 +90,52 @@ if (filterList) {
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
       activeDomain = (pill.dataset.filterDomain || '').trim().toLowerCase();
-      updateFilters();
+      updateFilters('push');
     });
   });
 
-  function updateFilters() {
+  function syncUrlFromFilters(historyMode) {
+    const params = new URLSearchParams(window.location.search);
+    const setOrDel = (k, v) => { if (v) params.set(k, v); else params.delete(k); };
+    setOrDel('q', document.querySelector('[data-filter-search]')?.value.trim() || '');
+    setOrDel('pillar', projectPillar?.value.trim() || '');
+    setOrDel('domain', (activeDomain && activeDomain !== 'all') ? activeDomain : '');
+    setOrDel('type', document.querySelector('[data-filter-type]')?.value.trim() || '');
+    setOrDel('subject', document.querySelector('[data-filter-subject]')?.value.trim() || '');
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}${window.location.hash}` : `${window.location.pathname}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      if (historyMode === 'push') {
+        window.history.pushState(null, '', nextUrl);
+      } else {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
+  }
+
+  function applyFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const setSelect = (selector, val) => {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      if (el.tagName === 'INPUT') {
+        el.value = val || '';
+        return;
+      }
+      const match = [...el.options].find((o) => o.value.toLowerCase() === (val || '').toLowerCase());
+      el.value = match ? match.value : '';
+    };
+    setSelect('[data-filter-search]', params.get('q'));
+    setSelect('[data-filter-pillar]', params.get('pillar'));
+    setSelect('[data-filter-type]', params.get('type'));
+    setSelect('[data-filter-subject]', params.get('subject'));
+    const domainParam = (params.get('domain') || '').trim().toLowerCase();
+    const validDomain = pills.some((p) => (p.dataset.filterDomain || '').trim().toLowerCase() === domainParam);
+    activeDomain = validDomain ? domainParam : '';
+  }
+
+  function updateFilters(historyMode = 'push') {
     syncPillarButtons();
     pills.forEach((pill) => {
       const selected = (pill.dataset.filterDomain || '').trim().toLowerCase() === (activeDomain || 'all');
@@ -132,10 +173,18 @@ if (filterList) {
     if (noResults) {
       noResults.hidden = shown !== 0;
     }
+    if (historyMode !== false) {
+      syncUrlFromFilters(historyMode);
+    }
   }
 
-  controls.forEach((control) => control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', updateFilters));
-  updateFilters();
+  controls.forEach((control) => control.addEventListener(control.tagName === 'INPUT' ? 'input' : 'change', () => updateFilters(control.tagName === 'INPUT' ? 'replace' : 'push')));
+  window.addEventListener('popstate', () => {
+    applyFiltersFromUrl();
+    updateFilters(false);
+  });
+  applyFiltersFromUrl();
+  updateFilters(false);
 }
 
 // Diagram & Evidence Screenshot Lightbox Modal

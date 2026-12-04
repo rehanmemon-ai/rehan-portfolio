@@ -64,6 +64,16 @@ def intro(label, title, summary, back_href="", back_label="", css_class=""):
     return f'<section class="{escape(classes, quote=True)}">{back_html}{eyebrow(label)}<h1>{escape(title)}</h1><p class="lead">{escape(summary)}</p></section>'
 
 
+def intro_split(label, title, summary, aside_html, back_href="", back_label=""):
+    back_html = breadcrumb(back_href, back_label) if back_href and back_label else ""
+    return (
+        f'<section class="page-intro page-intro-split container">'
+        f'<div>{back_html}{eyebrow(label)}<h1>{escape(title)}</h1><p class="lead">{escape(summary)}</p></div>'
+        f'{aside_html}'
+        f'</section>'
+    )
+
+
 def section(title, body, sid="", extra_attrs="", css_class="section container"):
     ident = f' id="{escape(sid, quote=True)}"' if sid else ""
     extra = f' {extra_attrs}' if extra_attrs else ""
@@ -106,6 +116,7 @@ PROJECTS = [
     # PILLAR 1: AI & Machine Learning Systems
     {
         "name": "ConnectHub — Real-Time AI Messaging Engine",
+        "flagship": True,
         "pillar": "AI & Machine Learning Systems",
         "category": "Real-Time Messaging · AI Summarization",
         "status": "Deployed demo & active development",
@@ -118,6 +129,7 @@ PROJECTS = [
     },
     {
         "name": "Signature Verification AI",
+        "flagship": True,
         "pillar": "AI & Machine Learning Systems",
         "category": "Computer Vision · Machine Learning",
         "status": "Working prototype",
@@ -130,6 +142,7 @@ PROJECTS = [
     },
     {
         "name": "AI Research Assistant",
+        "flagship": True,
         "pillar": "AI & Machine Learning Systems",
         "category": "Generative AI · Retrieval-Augmented Generation",
         "status": "Currently developing",
@@ -230,6 +243,7 @@ PROJECTS = [
     # PILLAR 3: AI & Workflow Automation Systems
     {
         "name": "Autonomous Job Search Engine",
+        "flagship": True,
         "pillar": "AI & Workflow Automation",
         "category": "Local-First Automation · Public ATS Ingestion",
         "status": "Active development",
@@ -961,7 +975,7 @@ N8N_AUTOMATION_FEATURED = {
 }
 
 
-def project_card(item):
+def project_card(item, show_status_badges=True):
     repo_btn = link(item["repo"], "GitHub Repository ↗", "button button-small button-quiet", external=True) if item.get("repo") else ""
     live_btn = link(item["live"], "Live Deployment ↗", "button button-small button-quiet", external=True) if item.get("live") else ""
     evidence_btn = link(item["evidence"], item.get("evidence_label", "Workflow Canvas →"), "button button-small button-quiet") if item.get("evidence") else ""
@@ -970,9 +984,15 @@ def project_card(item):
     tags_html = "".join(f'<span class="tag">{escape(t)}</span>' for t in item.get("tags", []))
     highlight = f'<p class="card-highlight">{escape(item["highlight"])}</p>' if item.get("highlight") else ""
 
+    if show_status_badges:
+        flagship_badge = '<span class="badge badge-flagship">Flagship</span>' if item.get("flagship") else ""
+        badges_html = f'<div class="card-badges">{flagship_badge}{badge(item["status"])}</div>' if flagship_badge else badge(item["status"])
+    else:
+        badges_html = ""
+
     return (
         f'<article class="card project-card clickable-card" data-filter-card data-pillar="{escape(item["pillar"], quote=True)}" data-category="{escape(item["category"], quote=True)}">'
-        f'<div class="card-top">{eyebrow(item["pillar"])}{badge(item["status"])}</div>'
+        f'<div class="card-top">{eyebrow(item["pillar"])}{badges_html}</div>'
         f'<h3><a class="card-main-link" href="{escape(validate_href(item["route"]), quote=True)}">{escape(item["name"])}</a></h3>'
         f'<p class="card-category-sub">{escape(item["category"])}</p>'
         f'<p>{escape(item["summary"])}</p>'
@@ -1064,10 +1084,10 @@ PAGES["index.html"] = (
     "AI engineering and software systems portfolio featuring computer vision, full-stack real-time collaboration, retrieval-augmented generation, and automated workflows.",
     '<section class="hero container">'
     '<div>'
-    + eyebrow("AI & Software Developer")
+    + eyebrow("AI & GenAI Engineering")
     + '<h1>Rehan Memon<span class="accent">.</span></h1>'
-    '<p class="hero-lead">I build <strong>intelligent software systems</strong> across machine learning, computer vision, retrieval-augmented generation (RAG), LLM-powered applications, real-time backend services, and workflow automation.</p>'
-    '<p class="hero-sublead">Reproducible engineering—combining typed APIs, accessible interfaces, automated test suites, and transparent evidence reporting.</p>'
+    '<p class="hero-lead"><strong>Machine Learning · RAG · Software Engineering · Intelligent Automation</strong></p>'
+    '<p class="hero-sublead">Building practical AI/GenAI systems, retrieval-augmented generation pipelines, real-time backend services, and reproducible automated workflows—with typed APIs, accessible interfaces, and transparent evidence.</p>'
     f'<p class="meta">B.Sc. Artificial Intelligence · {link(COLLEGE_URL, COLLEGE_NAME_SHORT, external=True)} · University of Mumbai · 2024–2027 · Semester IV SGPA: <strong>9.37/10</strong> | Cumulative CGPA: <strong>8.14/10</strong> (Semesters I–IV)</p>'
     '<div class="actions">'
     + link("projects.html", "Explore All Work", "button")
@@ -1091,10 +1111,10 @@ PAGES["index.html"] = (
         "Featured Engineering Systems",
         '<p class="section-lead">Four representative software systems demonstrating full-stack real-time collaboration, machine learning computer vision, institutional web architecture, and multi-source workflow automation.</p>'
         '<div class="grid two">'
-        + project_card(get_project("ConnectHub — Real-Time AI Messaging Engine"))
-        + project_card(get_project("Signature Verification AI"))
-        + project_card(get_project("LMS Girls Higher Secondary School"))
-        + project_card(N8N_AUTOMATION_FEATURED)
+        + project_card(get_project("ConnectHub — Real-Time AI Messaging Engine"), show_status_badges=False)
+        + project_card(get_project("Signature Verification AI"), show_status_badges=False)
+        + project_card(get_project("LMS Girls Higher Secondary School"), show_status_badges=False)
+        + project_card(N8N_AUTOMATION_FEATURED, show_status_badges=False)
         + '</div>'
         '<div class="section-nav-group">'
         + '<div class="sub-nav-links">'
@@ -1109,8 +1129,8 @@ PAGES["index.html"] = (
         "Selected Client Deployments",
         '<p class="section-lead">Selected client and collaborative systems, with live deployments and prototypes labeled according to their evidence.</p>'
         '<div class="grid two">'
-        + project_card(get_project("Advfiction Enterprise Lead LMS"))
-        + project_card(get_project("Marthandam Star Honey Platform"))
+        + project_card(get_project("Advfiction Enterprise Lead LMS"), show_status_badges=False)
+        + project_card(get_project("Marthandam Star Honey Platform"), show_status_badges=False)
         + '</div>'
         '<div class="section-nav-group">'
         + link("client-work.html", "Explore All Client Case Studies →", "button button-small")
@@ -1160,11 +1180,16 @@ PAGES["about.html"] = (
     "About",
     "Rehan Memon | About",
     "Academic background, technical specializations, and engineering principles for Rehan Juned Memon.",
-    intro(
-        "About Me",
-        "Bridging Machine Learning & Usable Systems",
-        "I am a B.Sc. Artificial Intelligence undergraduate at Vivekanand Education Society's College of Arts, Science & Commerce, University of Mumbai. I am interested in building practical AI applications and reliable software systems, combining machine learning, backend engineering and full-stack development.",
-    )
+    '<section class="page-intro container about-hero-grid">'
+    '<div>'
+    + eyebrow("About Me")
+    + '<h1>Bridging Machine Learning &amp; Usable Systems</h1>'
+    '<p class="lead">I am a B.Sc. Artificial Intelligence undergraduate at Vivekanand Education Society\'s College of Arts, Science &amp; Commerce, University of Mumbai. I am interested in building practical AI applications and reliable software systems, combining machine learning, backend engineering and full-stack development.</p>'
+    '</div>'
+    '<figure class="about-portrait">'
+    '<img src="assets/rehan-portrait.webp" width="220" height="296" loading="eager" fetchpriority="high" decoding="async" alt="Portrait of Rehan Memon">'
+    '</figure>'
+    '</section>'
     + section(
         "Academic Foundation",
         '<div class="prose">'
@@ -1264,13 +1289,35 @@ PAGES["experience.html"] = (
     "Experience",
     "Rehan Memon | Experience",
     "Documented engineering internships across software development, AI automation, and web platforms.",
-    intro(
+    intro_split(
         "Experience",
-        "Commercial & Team Engineering",
-        "Three documented internship engagements demonstrating full-stack engineering, API architecture, media validation pipelines, and enterprise workflow orchestration. Primary verification credentials and appointment documents are linked directly on each card.",
+        "Engineering Experience & Collaborations",
+        "Three documented internship engagements spanning web application development, API and lead-intake systems, media workflows, and AI automation. Each engagement identifies its engineering scope, documented status, and available verification evidence.",
+        '<aside class="hero-aside hero-map" aria-label="Engagement Overview">'
+        + eyebrow("Principal Tracks")
+        + '<h2>Engagement Overview</h2>'
+        '<ol class="engagement-timeline">'
+        '<li>'
+        '<a class="hero-map-link" href="awarewolf.html">AwareWolf</a>'
+        '<span class="hero-map-meta">React/TypeScript · FastAPI · Media Workflows</span>'
+        '<span class="hero-map-status">Workstream paused (Nov 2026)</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="advfiction.html">Advfiction Private Limited</a>'
+        '<span class="hero-map-meta">Web Development + AI Automation (Dual Track)</span>'
+        '<span class="hero-map-status">22-week certs &amp; joint LOR</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="algodevopss.html">AlgoDevOpss</a>'
+        '<span class="hero-map-meta">Next.js · TypeScript · Departmental Portal</span>'
+        '<span class="hero-map-status">May–Aug 2026 (extension pending)</span>'
+        '</li>'
+        '</ol>'
+        '<p class="hero-map-footnote"><a class="text-link" href="#virtual-program-offers">5 additional virtual programme appointment records →</a></p>'
+        '</aside>',
     )
     + section(
-        "Commercial & Team Engagements",
+        "Documented Internship Engagements",
         '<div class="grid three">'
         + "".join(experience_card(e) for e in EXPERIENCE)
         + '</div>',
@@ -1305,8 +1352,8 @@ PAGES["experience.html"] = (
         + '</div>',
     )
     + section(
-        "Additional Appointment-Only Virtual Offers",
-        '<p class="section-lead">These records document appointment offers for exploratory or virtual learning programs. They are not represented as completed commercial internships, and no completion certificate is claimed.</p>'
+        "Additional Virtual Program Offers",
+        '<p class="section-lead">These records document appointment or selection offers for short-term virtual learning programmes. They represent offers only, not completed internships or employment. No completion certificate is claimed.</p>'
         '<div class="grid three appointment-offers-grid">'
         '<article class="card offer-card">'
         + eyebrow("Zaalima Development · Jun 2025")
@@ -1315,7 +1362,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 24 Jun 2025 · Term: 25 Jun–25 Sep 2025</p>'
         '<p class="prose-small">Virtual program appointment offer for data science and machine learning tasks. Preserved as an appointment record; commercial completion certificate not claimed.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/zaalima-development-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
+        + link("assets/documents/appointment-only-offers/zaalima-development-offer.pdf", "View Offer Letter (PDF) ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1325,7 +1372,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 18 Nov 2024</p>'
         '<p class="prose-small">Virtual educational internship offer letter covering foundational AI tasks (4 weeks, Nov–Dec 2024). Preserved as an exploratory appointment record.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/codsoft-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
+        + link("assets/documents/appointment-only-offers/codsoft-ai-internship-offer.pdf", "View Offer Letter (PDF) ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1335,7 +1382,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 15 Nov 2024</p>'
         '<p class="prose-small">Selection and offer confirmation for a 1-month virtual AI learning track (Dec 2024). Maintained as an exploratory learning appointment record.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/codealpha-ai-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
+        + link("assets/documents/appointment-only-offers/codealpha-ai-internship-offer.pdf", "View Offer Letter (PDF) ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1345,7 +1392,7 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 07 Aug 2025</p>'
         '<p class="prose-small">Offer letter for a 1-month remote Machine Learning virtual program. Documented as an appointment offer only; completion certificate not claimed.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/technohacks-ml-internship-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
+        + link("assets/documents/appointment-only-offers/technohacks-ml-internship-offer.pdf", "View Offer Letter (PDF) ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '<article class="card offer-card">'
@@ -1355,10 +1402,11 @@ PAGES["experience.html"] = (
         '<p class="meta">Offer Date: 14 Aug 2026</p>'
         '<p class="prose-small">Educational virtual internship appointment offer (1-month term: Aug–Sep 2026). Documented strictly as an appointment offer only.</p>'
         '<div class="card-actions">'
-        + link("assets/documents/appointment-only-offers/prodigy-infotech-generative-ai-offer.pdf", "View Appointment Offer ↗", "button button-small button-accent-outline", external=True)
+        + link("assets/documents/appointment-only-offers/prodigy-infotech-generative-ai-offer.pdf", "View Offer Letter (PDF) ↗", "button button-small button-accent-outline", external=True)
         + '</div>'
         + '</article>'
         '</div>',
+        sid="virtual-program-offers",
     )
     + explore_more("experience.html"),
 )
@@ -1921,12 +1969,38 @@ PAGES["client-work.html"] = (
     "Client work",
     "Rehan Memon | Client Work",
     "Client and collaborative websites, administrative portals, API services, and labeled prototypes.",
-    intro(
-        "Pillar 2 · Client & Collaborative Engineering",
+    intro_split(
+        "Pillar 2",
         "Client & Collaborative Engineering",
         "Selected websites, educational portals, API services, and prototypes. Each entry distinguishes a working public deployment from local source evidence and identifies the supported personal contribution.",
+        '<aside class="hero-aside hero-map" aria-label="Collaboration Map">'
+        + eyebrow("Scope & Evidence")
+        + '<h2>Collaboration Map</h2>'
+        '<ul class="collaboration-list">'
+        '<li>'
+        '<a class="hero-map-link" href="#advfiction-lms">1. Lead Systems &amp; APIs — Advfiction LMS</a>'
+        '<span class="hero-map-status">Live deployment · DB write unverified</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="#advfiction-website">2. Corporate Web Presence — Advfiction Site</a>'
+        '<span class="hero-map-status">Live production deployment</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="#girls-hss">3. Educational Platforms — Girls HSS Portal</a>'
+        '<span class="hero-map-status">Next.js 16 · Supabase SSR</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="#msh-honey">4. Commercial Showcase — Marthandam Honey</a>'
+        '<span class="hero-map-status">Live showcase · Inquiry unverified</span>'
+        '</li>'
+        '<li>'
+        '<a class="hero-map-link" href="#sahash-chatbot">5. Conversational AI — SAHASH Assistant</a>'
+        '<span class="hero-map-status">Prototype · Deployment unverified</span>'
+        '</li>'
+        '</ul>'
+        '</aside>',
         "projects.html#pillar-client",
-        "Pillar 2: Client & Collaborative Engineering",
+        "Engineering Pillars",
     )
     + section(
         "Advfiction LMS (Lead Management System)",
@@ -2290,7 +2364,7 @@ PAGES["credentials.html"] = (
     "Verified workshop certifications, industry job simulations, and academic leadership records.",
     intro(
         "Credentials",
-        "Curated Credential & Learning Library",
+        "Credentials & Learning Library",
         f"A curated archive of {len(CREDENTIALS)} credentials and learning records spanning government remote sensing programs (ISRO/IIRS), computer science coursework, industry job simulations, and university extension honors.",
     )
     + '<section class="section container">'
@@ -2300,7 +2374,7 @@ PAGES["credentials.html"] = (
     '<p class="status-desc">This registry catalogs 48 credentials and recognition records. The 21 IIRS/ISRO outreach entries distinguish 6 workshop participations from 15 online-course participations and link to privacy-safe local PDF copies with enrollment codes removed; commercial, simulation, and academic records link directly to read-only reference files.</p>'
     '</div>'
     '<div class="featured-credentials">'
-    '<h2>Curated Featured Credentials</h2>'
+    '<h2>Featured Credentials</h2>'
     '<p class="section-lead">Selected institutional, government and commercial learning records across software engineering, AI systems, remote sensing, and university activities; document and classification evidence varies by entry.</p>'
     '<div class="grid three">'
     '<article class="card">'
@@ -2487,7 +2561,8 @@ PAGES["activities.html"] = (
         '<li><strong>Semester IV SGPA:</strong> 9.37 / 10.0 (Grade O Distinction)</li>'
         '<li><strong>Cumulative CGPA:</strong> 8.14 / 10.0 (Across Semesters I–IV)</li>'
         '<li><strong>Semester III SGPA:</strong> 8.18 / 10.0 (Grade A+ Standing)</li>'
-        '<li><strong>Total Earned Credits:</strong> 88.00 / 88.00 Completed</li>'
+        '<li><strong>Semester IV Credits:</strong> 22 / 22 Completed</li>'
+        '<li><strong>Cumulative Earned Credits (Semesters I–IV):</strong> 88.00 / 88.00 Completed</li>'
         '<li><strong>Highlighted Coursework:</strong> AI in IoT (98%), Generative AI (94%)</li>'
         '</ul>'
         '</div>'
