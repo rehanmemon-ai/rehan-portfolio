@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="172" viewBox="0 0 1000 172" role="img" aria-labelledby="title desc">
   <title id="title">ConnectHub Real-Time Architecture &amp; AI Processing Pipeline</title>
-  <desc id="desc">FastAPI ASGI service manages WebSocket streaming and presence, persists room state via async SQLAlchemy to PostgreSQL, triggers durable Gemini AI room summarization, and performs JSONB cosine vector search.</desc>
+  <desc id="desc">FastAPI ASGI service manages WebSocket streaming and presence, persists room state via async SQLAlchemy to PostgreSQL, triggers Gemini AI room summarization, and performs JSONB cosine vector search.</desc>
   <style>
     .bg { fill: #f1f7f4; }
-    .box { fill: #ffffff; stroke: #8ab6b2; stroke-width: 2px; }
-    .label { fill: #142029; font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 650; text-anchor: middle; }
+    .box { fill: #ffffff; stroke: #5c7981; stroke-width: 2px; }
+    .label { fill: #142029; font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 600; text-anchor: middle; }
     .arrow { stroke: #087b83; stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; fill: none; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #132228; }

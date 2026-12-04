@@ -155,3 +155,37 @@ def test_clipboard_copy_accessibility_and_syntax():
             check=False,
         )
         assert node_res.returncode == 0, f"node --check {script_path.name} failed:\n{node_res.stderr}"
+
+
+def test_f01_f02_academic_and_portrait_requirements():
+    """Verify F-01 positioning, F-02 flagship count, academic figures, and About portrait."""
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    hero_section = index_html.split('<aside class="hero-aside"')[0]
+    assert "AI &amp; GenAI Engineering" in hero_section
+    assert "Machine Learning" in hero_section
+    assert "RAG" in hero_section
+    assert "Software Engineering" in hero_section
+    assert "Intelligent Automation" in hero_section
+    assert not re.search(r"\bApplied\b", hero_section, re.IGNORECASE)
+
+    projects_html = (ROOT / "projects.html").read_text(encoding="utf-8")
+    assert len(build_site.PROJECTS) == 14
+    assert projects_html.count("badge-flagship") == 4
+    assert "badge-flagship" not in index_html
+    for card_chunk in index_html.split('<article class="card project-card')[1:]:
+        card_head = card_chunk.split("</article>")[0]
+        assert 'class="badge' not in card_head, "Homepage project card must not render status/flagship badges"
+
+    activities_html = (ROOT / "activities.html").read_text(encoding="utf-8")
+    assert "9.37 / 10.0" in activities_html
+    assert "8.14 / 10.0" in activities_html
+    assert "22 / 22" in activities_html
+    assert "88.00 / 88.00" in activities_html
+    for fn in build_site.PAGES:
+        txt = (ROOT / fn).read_text(encoding="utf-8")
+        assert "9.27" not in txt, f"Found disallowed 9.27 in {fn}"
+        assert "grace" not in txt.lower(), f"Found grace-mark wording in {fn}"
+
+    about_html = (ROOT / "about.html").read_text(encoding="utf-8")
+    assert (ROOT / "assets" / "rehan-portrait.webp").is_file()
+    assert 'alt="Portrait of Rehan Memon"' in about_html

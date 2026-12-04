@@ -3,8 +3,8 @@
   <desc id="desc">Documents are parsed and normalized, split into token-aware chunks, embedded into dense Chroma vector store, retrieved based on workspace similarity, and mapped back to source citations.</desc>
   <style>
     .bg { fill: #f1f7f4; }
-    .box { fill: #ffffff; stroke: #8ab6b2; stroke-width: 2px; }
-    .label { fill: #142029; font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 650; text-anchor: middle; }
+    .box { fill: #ffffff; stroke: #5c7981; stroke-width: 2px; }
+    .label { fill: #142029; font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 600; text-anchor: middle; }
     .arrow { stroke: #087b83; stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; fill: none; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #132228; }
